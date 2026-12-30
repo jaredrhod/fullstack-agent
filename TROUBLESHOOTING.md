@@ -1,6 +1,6 @@
 # Troubleshooting
 
-This file covers only the problems that live BETWEEN the pieces. Each piece owns its own deeper guide: `ai-memory-vault/TROUBLESHOOTING.md`, `backtalk/TROUBLESHOOTING.md`, `barehands/TROUBLESHOOTING.md`, `ai-visualizer/TROUBLESHOOTING.md`.
+This file covers only the problems that live BETWEEN the pieces. Each piece owns its own deeper guide: `backtalk/TROUBLESHOOTING.md`, `barehands/TROUBLESHOOTING.md`, `ai-visualizer/TROUBLESHOOTING.md`. The memory has no guide to read. For a memory problem, tell your agent "fix my memory vault": the skill that set the memory up is also its mechanic.
 
 ## I closed the window in the middle of setup
 
@@ -43,8 +43,9 @@ The greeting line lives in `backtalk/backtalk.json` under `"greeting"`. If it is
 
 ## start.sh says a piece is starting but nothing appears
 
+- On a Mac, `start.sh` says so itself when a piece dies in its first second: a `warning:` line naming the face or the hands, with that piece's own error printed just above it. If you saw no warning, the server is running and the cause is one of the bullets below.
 - The face opens a browser tab automatically, on whichever face your `ai-visualizer.json` names. If no tab appears, open `http://127.0.0.1:8790/` yourself and click your face from the gallery. That address is the picker, not a face, so going straight there and expecting the animation is the usual confusion.
-- The hands never open a tab automatically (the camera page should be opened deliberately): `http://127.0.0.1:8794/` in Chrome.
+- The hands never open a tab automatically (the camera page should be opened deliberately): `http://127.0.0.1:8794/stage.html` in Chrome.
 - Two stacks can't run at once. If a port is already busy from an earlier session, Ctrl-C the old terminal or close it, then start again.
 
 ## My agent forgot who it is

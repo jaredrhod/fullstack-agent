@@ -25,9 +25,24 @@ rem   start.bat hands    the voice and the hands board (no face)
 
 cd /d "%~dp0.."
 
-if exist "ai-visualizer\" if not "%1"=="hands" (
+rem A mode word this does not know is an error, not "everything". It used to
+rem fall through and start every piece, the camera board included. Capitals
+rem are accepted: every comparison below ignores case.
+if not "%~1"=="" if /i not "%~1"=="all" if /i not "%~1"=="voice" if /i not "%~1"=="hands" (
+  echo   start.bat does not know the mode "%~1".
+  echo   Use:  start.bat   ^(everything^),  start.bat voice,  or  start.bat hands
+  exit /b 2
+)
+
+rem Each server's script is named with a leading .\ on purpose. A bare
+rem "run.bat" asks cmd to search the current folder, and that search is
+rem switched off wherever NoDefaultCurrentDirectoryInExePath is set to 1,
+rem which Claude Code does inside its own command window. There the bare
+rem name found nothing, the new window closed at once, and this file had
+rem already printed "starting". A name with a path in it is never searched for.
+if exist "ai-visualizer\" if /i not "%~1"=="hands" (
   echo   face:  starting
-  start "agent face" cmd /c "cd ai-visualizer && run.bat"
+  start "agent face" cmd /c "cd ai-visualizer && .\run.bat"
 )
 
 rem Both servers are started through their own run.bat, which finds a
@@ -37,9 +52,9 @@ rem answers to the name `python` with a Microsoft Store decoy that passes
 rem `where` and then exits 9009, so the check has to run an interpreter
 rem rather than locate one -- and that belongs in one place per repo, not
 rem duplicated here where a standalone user would never see the fix.
-if exist "barehands\" if not "%1"=="voice" (
+if exist "barehands\" if /i not "%~1"=="voice" (
   echo   hands: starting
-  start "agent hands" cmd /c "cd barehands && run.bat"
+  start "agent hands" cmd /c "cd barehands && .\run.bat"
 )
 
 if exist "backtalk\" (

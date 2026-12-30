@@ -18,7 +18,7 @@ That's not a demo clip. That's minute one.
 
 Four pieces, each its own open repo, each excellent alone, assembled here into one agent:
 
-- **The mind: [ai-memory-vault](https://github.com/jaredrhod/ai-memory-vault).** A real, persistent memory built on plain text files your AI reads and writes. It remembers you, your work, and every lesson, across every session, with no size ceiling.
+- **The mind: [Core Memory](https://github.com/jaredrhod/skills).** A real, persistent memory built on plain text files your AI reads and writes. It remembers you, your work, and every lesson, across every session, with no size ceiling.
 - **The mouth: [backtalk](https://github.com/jaredrhod/backtalk).** Hold a key, talk out loud, and your agent answers through your speakers about a second later, with all its tools and its whole personality.
 - **The face: [ai-visualizer](https://github.com/jaredrhod/ai-visualizer).** Full-screen visualizers that idle, listen, think, and speak in sync with the real conversation. Four faces ship, including the living circuit board from my videos.
 - **The hands, the optional extra: [barehands](https://github.com/jaredrhod/barehands).** Move notes and images around your screen with your bare hands through your webcam. No headset, no controllers. Opens in its own window instead of the face. Take it now or add it later by running the same install again.
@@ -27,12 +27,12 @@ Every piece is optional. The wizard asks which ones you want and explains each i
 
 ## Install
 
-You need [Claude Code](https://jaredrhod.com/start) with a Claude subscription. Mac and Linux also use git (macOS offers to install it the first time you use it). Windows needs nothing else: the installer sets up git for you during setup. Then one paste into your terminal.
+You need [Claude Code](https://jaredrhod.com/start) with a Claude subscription, on a Mac or a Windows PC. Linux is not supported. A Mac also needs git (macOS offers to install it the first time you use it). Windows needs nothing else: the installer sets up git for you during setup. Then one paste into your terminal.
 
-Mac and Linux:
+Mac:
 
 ```
-mkdir -p ~/my-agent && cd ~/my-agent && git clone https://github.com/jaredrhod/fullstack-agent && cd fullstack-agent && claude "set me up"
+mkdir -p ~/my-agent && cd ~/my-agent && { [ -f fullstack-agent/fullstack-agent.md ] || git clone https://github.com/jaredrhod/fullstack-agent; } && cd fullstack-agent && claude "set me up"
 ```
 
 Windows (PowerShell):
@@ -49,7 +49,7 @@ Claude Code opens with the installer already talking to you. (The agent lives in
 
 Then you're exactly who this was designed around. If you set up a memory vault, a voice system, or a visualizer before, including the ones my old prompts had your AI hand-build, the wizard adopts before it installs:
 
-- **Your agent's identity and your vault are yours.** Found, kept, never rebuilt, never moved. No questions you already answered.
+- **Your agent's identity and your notes are yours.** Your agent keeps its name, its personality and every rule you wrote. Its file is backed up before the memory system rebuilds it, an older memory vault is upgraded where it sits, and nothing of yours is moved or deleted. No questions you already answered.
 - **Hand-built voice lines and visualizers get honestly replaced**, because these repos carry a year of fixes and keep improving with a `git pull`, while a hand-built version is frozen the day it was written. Your old build stays on disk, untouched. Nothing you made is ever deleted.
 - **Except your visualizer scene, which gets promoted.** If your AI built you a custom scene back then, the wizard copies it into the visualizer's gallery as your own face, sitting right beside mine.
 
@@ -58,13 +58,14 @@ Then you're exactly who this was designed around. If you set up a memory vault, 
 - **Use your agent:** the wizard leaves three shortcuts on your Desktop, named after your agent. **Chat** opens a typed session, terminal only. **Talk** starts the voice and the face. **Barehands** starts the voice and the hands board (the board is the screen in that mode). Double-click the mood you want; Ctrl-C in the window stops it. (They just run `fullstack-agent/start.sh`, or `start.bat` on Windows, if you ever prefer the terminal.)
 - **Something broken or confusing? Ask your agent to fix it.** Seriously. Open the chat and describe the problem. Every repo here ships a troubleshooting guide written for your agent to read, and your agent is instructed during setup to do the fixing itself. This is the part everyone finds out late: you never have to debug this stack yourself.
 - **Update everything:** `./fullstack-agent/update.sh` on macOS. On Windows, ask your agent: "update everything and tell me what changed." Your files live outside the repos, so updates never touch who your agent is or what it remembers.
+- **Upgrade an older memory:** if your agent was set up before the new memory system, open Claude Code in the `fullstack-agent` folder and say: "upgrade my memory." Everything you have is kept.
 - **Daily habit:** open Claude Code in your agent's folder. That's where it lives.
 
 ## The fine print that matters
 
 - The wizard never deletes, overwrites, or moves anything you built. Replacements retire the old thing in place and say so.
 - Your vault stays wherever it already lives. Pieces connect by configuration paths, not by relocation.
-- Requirements per piece: the voice needs a mic and about 1 GB of local models on first run; the hands need a webcam and Chrome; the mind and face need nothing but Python 3, which ships with macOS and most Linux distributions. **Windows ships none**, and the name `python` there is a Microsoft Store placeholder that passes a check and then exits without running, so the face and the hands each carry a `run.bat` that finds a working interpreter or says plainly that there is not one. Windows notes live in each piece's own README.
+- Requirements per piece: the voice needs a mic and about 1 GB of local models on first run; the hands need a webcam and Chrome; the mind and face need nothing but Python 3, which ships with macOS. **Windows ships none**, and the name `python` there is a Microsoft Store placeholder that passes a check and then exits without running, so the face and the hands each carry a `run.bat` that finds a working interpreter or says plainly that there is not one. Windows notes live in each piece's own README.
 - Cross-piece problems: `TROUBLESHOOTING.md` here. Everything else: each piece's own guide.
 
 ## The rest of it
@@ -72,7 +73,7 @@ Then you're exactly who this was designed around. If you set up a memory vault, 
 Everything here is free and open, and there is a whole community using it.
 
 - **The videos.** Free series on all of it: https://youtube.com/@jaredrhod
-- **The Discord.** Thousands of builders, and the fastest place to get unstuck: https://discord.gg/YSdsqMv3V8
+- **The Discord.** Thousands of builders sharing what they make: https://discord.gg/YSdsqMv3V8 . If you get stuck, ask your agent. Fixing this is its job.
 - **Everything else,** free and open: https://jaredrhod.com
 
 ## Support

@@ -23,7 +23,7 @@ rem The file is kept rather than deleted so an existing Desktop shortcut
 rem still finds something here and prints the message below, instead of
 rem failing with an error nobody can read.
 rem
-rem Nothing on macOS or Linux changed. update.sh wraps its work in a shell
+rem Nothing on macOS changed. update.sh wraps its work in a shell
 rem function and calls it at the very end, so bash reads the whole script
 rem into memory before running any of it. It never needed a copy of itself.
 rem
@@ -43,4 +43,11 @@ echo       update everything and tell me what changed
 echo.
 echo   It does the same job, and it tells you what arrived.
 echo.
+if exist "%~dp0..\ai-memory-vault\" if not exist "%~dp0..\vault-setup-state.json" (
+  echo   Your memory is the older version. To upgrade it, open Claude Code
+  echo   in the fullstack-agent folder and say:
+  echo.
+  echo       upgrade my memory
+  echo.
+)
 pause

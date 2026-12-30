@@ -28,7 +28,10 @@ HOME_DIR="$(dirname "$HERE")"
 # Everything runs from main() so the whole script is parsed before any of
 # it executes; updating this very file mid-run can then never garble it.
 main() {
-  for repo in fullstack-agent ai-memory-vault backtalk barehands ai-visualizer; do
+  # The memory (Core Memory) is deliberately NOT in this list. It is a set of
+  # skills in the agent's own skills folder, not a git repo beside this one,
+  # and it updates when the person asks their agent to check for updates.
+  for repo in fullstack-agent backtalk barehands ai-visualizer; do
     CFG=""
     case "$repo" in
       backtalk) CFG="backtalk.json" ;;
@@ -63,6 +66,11 @@ main() {
       mv "$HOME_DIR/$repo/$CFG.mine" "$HOME_DIR/$repo/$CFG"
     fi
   done
+  if [ -d "$HOME/.claude/skills/jaredrhod_skill_update" ]; then
+    echo "Memory updates do not come from this script. Open your agent and ask it to check for updates."
+  elif [ -d "$HOME_DIR/ai-memory-vault" ]; then
+    echo "Your memory is the older version. To upgrade it, open Claude Code in the fullstack-agent folder and say: upgrade my memory."
+  fi
   echo "update complete."
   if ! ls "$HOME/Desktop/Update "*.command >/dev/null 2>&1; then
     echo "Tip: want a desktop Update icon that does this on a double-click? Open your agent and ask for one."
